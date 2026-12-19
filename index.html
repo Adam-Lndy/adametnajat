@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fde8ec">
+<title>Une petite question pour toi ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Figtree:wght@400;500;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg" id="bg" aria-hidden="true"></div>
+
+<main>
+  <!-- 1. La question -->
+  <section class="stage" data-stage="question">
+    <div class="card">
+      <h1 data-t="question"></h1>
+      <p class="orn" aria-hidden="true">✦ ♥ ✦</p>
+      <div class="actions">
+        <button class="btn yes" id="yes" type="button" data-t="yes"></button>
+        <div class="slot" id="slot" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Les chats -->
+  <section class="stage" data-stage="cats">
+    <div class="card">
+      <h2 data-t="catsTitle"></h2>
+      <div class="cats" id="cats">
+        <svg id="cats-svg" viewBox="0 0 320 210" role="img" aria-label="Deux petits chats qui se font un câlin"></svg>
+        <div class="hearts" id="hearts" aria-hidden="true"></div>
+      </div>
+      <p class="sub" data-t="catsCaption"></p>
+      <button class="btn main late" id="next" type="button" data-t="next"></button>
+    </div>
+  </section>
+
+  <!-- 3. Le choix du jour -->
+  <section class="stage" data-stage="pick">
+    <div class="card wide">
+      <h2 data-t="pickTitle"></h2>
+      <p class="sub" data-t="pickHint"></p>
+      <div class="days" id="days" role="radiogroup" aria-label="Journées proposées"></div>
+      <button class="btn main" id="confirm" type="button" disabled data-t="confirm"></button>
+    </div>
+  </section>
+
+  <!-- 4. Le message final -->
+  <section class="stage" data-stage="final">
+    <div class="final">
+      <h2 data-t="finalTitle"></h2>
+      <p class="orn" aria-hidden="true">✦ ♥ ✦</p>
+      <div class="msg" id="msg"></div>
+    </div>
+  </section>
+</main>
+
+<!-- Vérification avant confirmation -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
+  <div class="sheet">
+    <h3 id="mTitle" data-t="checkTitle"></h3>
+    <p class="sub" data-t="checkText"></p>
+    <p class="pick" id="pick"></p>
+    <label class="note" for="note"><span data-t="noteLabel"></span>
+      <textarea id="note" rows="3" maxlength="600" data-p="notePlaceholder"></textarea>
+    </label>
+    <p class="err" id="err" role="alert" hidden></p>
+    <div class="row">
+      <button class="btn ghost" id="back" type="button" data-t="checkBack"></button>
+      <button class="btn main" id="send" type="button" data-t="checkOk"></button>
+    </div>
+  </div>
+</div>
+
+<!-- Faux bouton « Non » : volontairement une simple <div>, jamais cliquable -->
+<div class="nope" id="nope" aria-hidden="true" data-t="no"></div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
