@@ -44,7 +44,7 @@ window.SITE_CONFIG = {
   // Textes affichés sur le site
   texts: {
     pageTitle: 'Une petite question pour toi ❤️',
-    question: 'Est-ce que tu veux venir en date avec moi ?',
+    question: 'Est-ce que tu veux venir en date avec moi Najat ?',
     yes: 'Oui ❤️',
     no: 'Non',
     catsTitle: 'Je savais que tu dirais oui.',
@@ -61,6 +61,6 @@ window.SITE_CONFIG = {
     retry: 'Réessayer',
     errConfig: 'L’envoi n’est pas encore configuré : renseigne EmailJS dans config.js.',
     errSend: 'L’email n’est pas parti. Vérifie ta connexion, puis réessaie.',
-    finalTitle: 'JTM ❤️',
+    finalTitle: 'JTM (un peu bcp)❤️',
   }
 };
