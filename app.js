@@ -161,7 +161,7 @@ const full = (d) => cap(F({ weekday: 'long', day: 'numeric', month: 'long', year
 // Jours impossibles à choisir (clé = AAAA-MM-JJ, valeur = message affiché). Modifiable dans config.js : blockedDays
 const BLOCKED = C.blockedDays || {
   '2026-12-21': 'Non, j’ai pas envie, lundi il pleut',
-  '2026-12-25': 'Non, j’ai pas envie, vendredi il pleut',
+  '2026-12-25': 'Non, désolé, c’est dans trop longtemps',
   '2026-12-26': 'Non, désolé, c’est dans trop longtemps'
 };
 const deny = $('#deny');
@@ -280,7 +280,7 @@ function startFinal() {
     s.className = 'sign';
     s.textContent = C.signature;
     s.style.animationDelay = (1.4 + C.finalMessage.length * 1.2) + 's';
-    box.appendChild(s);
+    box.parentNode.appendChild(s);
   }
   if (reduce) return;
   const rain = (delay) => spawn($('#bg'), 'float', { x: rnd(0, 100) + '%', s: rnd(14, 34) + 'px', d: rnd(7, 13) + 's', dl: delay + 's', n: 1 });

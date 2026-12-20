@@ -39,7 +39,7 @@ window.SITE_CONFIG = {
     'Remplace-le dans config.js par les mots que tu veux lui dire.',
     'Chaque ligne de cette liste devient un paragraphe qui apparaît doucement.'
   ],
-  signature: '— Adam Ton Amoureux ❤️',
+  signature: 'Ton Amoureux Adam',
 
   // Textes affichés sur le site
   texts: {
