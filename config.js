@@ -33,12 +33,8 @@ window.SITE_CONFIG = {
   // Période proposée (AAAA-MM-JJ). Les noms des jours sont calculés tout seuls.
   dates: { start: '2026-12-21', end: '2026-12-26' },
 
-  // Message de la dernière page : un paragraphe par ligne
-  finalMessage: [
-    'Ceci est un message temporaire.',
-    'Remplace-le dans config.js par les mots que tu veux lui dire.',
-    'Chaque ligne de cette liste devient un paragraphe qui apparaît doucement.'
-  ],
+  // Texte de la dernière page : un paragraphe par ligne. Laisse [] pour n’afficher que le titre et la signature.
+  finalMessage: [],
   signature: 'Ton Amoureux Adam',
 
   // Textes affichés sur le site

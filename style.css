@@ -107,12 +107,12 @@ h3{font:600 1.5rem/1.2 var(--serif)}
 .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 
 /* Page finale */
-.final{margin:0 auto;width:min(100%,620px);display:flex;flex-direction:column;text-align:center;padding:20px 6px}
-.final h2{margin-top:auto;font-size:clamp(2.2rem,9vw,3.8rem)}
+.final{margin:auto;width:min(100%,620px);text-align:center;padding:20px 6px}
+.final h2{font-size:clamp(2.2rem,9vw,3.8rem)}
 .msg{margin-top:28px}
 .msg p{font:400 clamp(1.2rem,4.4vw,1.55rem)/1.6 var(--serif);margin-bottom:18px;animation:appear 1.4s backwards}
 .msg .closing{font:700 clamp(2.4rem,11vw,3.6rem)/1.1 var(--sans);letter-spacing:.02em;color:var(--red-d);margin-top:26px}
-.sign{margin-top:auto;padding-top:34px;font:600 clamp(1.6rem,6vw,2.2rem)/1.2 var(--sans);letter-spacing:.01em;color:var(--red-d);animation:appear 1.4s backwards}
+.sign{padding-top:28px;font:600 clamp(1.6rem,6vw,2.2rem)/1.2 var(--sans);letter-spacing:.01em;color:var(--red-d);animation:appear 1.4s backwards}
 
 @media(prefers-reduced-motion:reduce){
   *,::before,::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}
