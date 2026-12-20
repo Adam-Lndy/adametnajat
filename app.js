@@ -2,7 +2,7 @@
 'use strict';
 const C = window.SITE_CONFIG, KEY = 'dateAnswer';
 const T = Object.assign({
-  questionNote: '(Tu n’as pas le choix)',
+  questionNote: '(T’as pas le choix)',
   noteLabel: 'Un petit mot pour moi ?',
   notePlaceholder: 'Écris ce que tu veux…'
 }, C.texts);
