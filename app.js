@@ -161,7 +161,7 @@ const full = (d) => cap(F({ weekday: 'long', day: 'numeric', month: 'long', year
 // Jours impossibles à choisir (clé = AAAA-MM-JJ, valeur = message affiché). Modifiable dans config.js : blockedDays
 const BLOCKED = C.blockedDays || {
   '2026-12-21': 'Non, j’ai pas envie, lundi il pleut',
-  '2026-12-25': 'Non, désolé, c’est dans trop longtemps',
+  '2026-12-24': 'Désolé, j’ai un truc à faire',
   '2026-12-26': 'Non, désolé, c’est dans trop longtemps'
 };
 const deny = $('#deny');
