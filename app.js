@@ -2,7 +2,8 @@
 'use strict';
 const C = window.SITE_CONFIG, KEY = 'dateAnswer';
 const T = Object.assign({
-  noteLabel: 'Un petit mot pour moi ? (facultatif)',
+  questionNote: '(Tu n’as pas le choix)',
+  noteLabel: 'Un petit mot pour moi ?',
   notePlaceholder: 'Écris ce que tu veux…'
 }, C.texts);
 const $ = (s) => document.querySelector(s);
@@ -157,6 +158,13 @@ const cap = (s) => s[0].toUpperCase() + s.slice(1);
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const full = (d) => cap(F({ weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(d));
 
+// Jours impossibles à choisir (clé = AAAA-MM-JJ, valeur = message affiché). Modifiable dans config.js : blockedDays
+const BLOCKED = C.blockedDays || {
+  '2026-12-21': 'Non, j’ai pas envie, lundi il pleut',
+  '2026-12-25': 'Non, j’ai pas envie, vendredi il pleut',
+  '2026-12-26': 'Non, désolé, c’est dans trop longtemps'
+};
+const deny = $('#deny');
 const grid = $('#days');
 let chosen = null;
 days.forEach((d) => {
@@ -169,6 +177,17 @@ days.forEach((d) => {
   el.innerHTML = `<i class="mark" aria-hidden="true"></i><span class="w">${cap(F({ weekday: 'long' }).format(d))}</span>` +
     `<b>${d.getDate()}</b><span class="m">${F({ month: 'long', year: 'numeric' }).format(d)}</span>`;
   el.addEventListener('click', () => {
+    const refus = BLOCKED[iso(d)];
+    if (refus) {
+      el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake');
+      deny.textContent = refus;
+      deny.hidden = false;
+      chosen = null;
+      grid.querySelectorAll('.day').forEach((x) => x.setAttribute('aria-checked', 'false'));
+      $('#confirm').disabled = true;
+      return;
+    }
+    deny.hidden = true;
     chosen = { label: full(d), iso: iso(d) };
     grid.querySelectorAll('.day').forEach((x) => x.setAttribute('aria-checked', String(x === el)));
     $('#confirm').disabled = false;

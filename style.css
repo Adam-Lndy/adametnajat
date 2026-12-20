@@ -1,7 +1,7 @@
 :root{
   --cream:#fff8f3;--rose:#fde8ec;--blush:#f9cfd8;--red:#e5636f;--red-d:#b83a48;
   --ink:#4a2a32;--muted:#85626b;
-  --serif:"Fraunces",Georgia,serif;--sans:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:var(--sans);--sans:"Outfit",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
@@ -34,8 +34,7 @@ main{position:fixed;inset:0}
   background:rgba(255,255,255,.58);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
   border:1px solid rgba(255,255,255,.85);border-radius:34px;box-shadow:0 30px 60px -32px rgba(184,58,72,.4)}
 .card.wide{width:min(100%,720px)}
-h1,h2{font:500 clamp(2rem,8vw,3.2rem)/1.1 var(--serif);letter-spacing:-.015em;font-variation-settings:"opsz" 144}
-h1{font-style:italic}
+h1,h2{font:600 clamp(2rem,8vw,3.2rem)/1.12 var(--sans);letter-spacing:-.02em}
 h3{font:600 1.5rem/1.2 var(--serif)}
 .sub{color:var(--muted);margin-top:12px;line-height:1.5}
 .orn{color:var(--red);letter-spacing:.7em;margin:20px 0 0 .7em;opacity:.65}
@@ -109,12 +108,19 @@ h3{font:600 1.5rem/1.2 var(--serif)}
 
 /* Page finale */
 .final{margin:auto;width:min(100%,620px);text-align:center;padding:20px 6px}
-.final h2{font-style:italic;font-size:clamp(2.2rem,9vw,3.8rem)}
+.final h2{font-size:clamp(2.2rem,9vw,3.8rem)}
 .msg{margin-top:28px}
 .msg p{font:400 clamp(1.2rem,4.4vw,1.55rem)/1.6 var(--serif);margin-bottom:18px;opacity:0;animation:appear 1.4s forwards}
-.msg .sign,.msg .closing{font:600 clamp(2.4rem,11vw,3.6rem)/1.1 "Dancing Script","Brush Script MT",cursive;color:var(--red-d);margin-top:26px;transform:rotate(-3deg)}
+.msg .sign,.msg .closing{font:700 clamp(2.4rem,11vw,3.6rem)/1.1 var(--sans);letter-spacing:.02em;color:var(--red-d);margin-top:26px}
 
 @media(prefers-reduced-motion:reduce){
   *,::before,::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}
   .float{display:none}
 }
+
+/* Note sous la question + jours refusés */
+.aside{margin-top:10px;font-size:1.1rem;color:var(--muted)}
+.deny{margin:-6px 0 20px;padding:12px 16px;border-radius:16px;background:#fff;color:var(--red-d);font-weight:600;
+  box-shadow:0 8px 20px -10px rgba(184,58,72,.55);animation:pop .4s cubic-bezier(.2,1.3,.4,1)}
+.shake{animation:shake .45s}
+@keyframes shake{20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(4px)}}
